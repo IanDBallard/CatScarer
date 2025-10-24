@@ -1,5 +1,7 @@
 #include "IRRemote.h"
+#ifndef PIO_UNIT_TESTING
 #include <IRremote.hpp>
+#endif
 
 // Constructor implementation
 IRRemote::IRRemote(int pin) {
@@ -10,14 +12,17 @@ IRRemote::IRRemote(int pin) {
 
 // begin() method implementation
 void IRRemote::begin() {
+#ifndef PIO_UNIT_TESTING
     // Initialize the IR receiver using the correct API
     IrReceiver.begin(irPin);
     Serial.println("IR Receiver initialized on pin " + String(irPin));
     Serial.println("For testing: Send 'P' via serial to simulate power toggle");
+#endif
 }
 
 // update() method implementation
 void IRRemote::update() {
+#ifndef PIO_UNIT_TESTING
     // Check for IR input using the correct API
     if (IrReceiver.decode()) {
         if (IrReceiver.decodedIRData.protocol == NEC || IrReceiver.decodedIRData.protocol == UNKNOWN) {
@@ -33,6 +38,7 @@ void IRRemote::update() {
         }
         IrReceiver.resume(); // Receive the next value
     }
+#endif
     
     // Check for serial command to simulate power toggle (for testing)
     if (Serial.available()) {
@@ -55,8 +61,12 @@ void IRRemote::clearPowerToggle() {
 
 // simulatePowerToggle() method implementation
 void IRRemote::simulatePowerToggle() {
-    powerTogglePressed = true;
-    Serial.println("Power toggle simulated!");
+    unsigned long currentTime = millis();
+    if (currentTime - lastDebounceTime >= DEBOUNCE_DELAY) {
+        powerTogglePressed = true;
+        Serial.println("Power toggle simulated!");
+        lastDebounceTime = currentTime;
+    }
 }
 
 // checkPowerToggle() method implementation

@@ -1,7 +1,11 @@
 #ifndef PWM_FAN_H
 #define PWM_FAN_H
 
+#ifdef PIO_UNIT_TESTING
+#include "mocks/MockArduino.h"
+#else
 #include <Arduino.h>
+#endif
 
 class PWMFan {
 public:
@@ -9,16 +13,16 @@ public:
     PWMFan(int pwmPin);
 
     // Initializes the fan pin as an output.
-    void begin();
+    virtual void begin();
 
     // Turns the fan on with a specified speed (0-255 for analogWrite).
-    void turnOn(int speed = 255); // Default to full speed if no speed is given.
+    virtual void turnOn(int speed = 255); // Default to full speed if no speed is given.
 
     // Turns the fan off.
-    void turnOff();
+    virtual void turnOff();
 
     // Sets the fan speed.
-    void setSpeed(int speed);
+    virtual void setSpeed(int speed);
 
 private:
     int _pwmPin;      // Private member to store the PWM pin connected to the fan.

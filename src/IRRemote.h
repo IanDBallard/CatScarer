@@ -1,7 +1,11 @@
 #ifndef IRREMOTE_H
 #define IRREMOTE_H
 
+#ifdef PIO_UNIT_TESTING
+#include "mocks/MockArduino.h"
+#else
 #include <Arduino.h>
+#endif
 
 class IRRemote {
 private:
@@ -18,22 +22,25 @@ public:
     IRRemote(int pin);
     
     // Initializes the IR receiver
-    void begin();
+    virtual void begin();
     
     // Updates the IR receiver state (should be called in main loop)
-    void update();
+    virtual void update();
     
     // Checks if power toggle button was pressed
-    bool isPowerTogglePressed();
+    virtual bool isPowerTogglePressed();
     
     // Clears the power toggle flag
-    void clearPowerToggle();
+    virtual void clearPowerToggle();
     
     // Checks and clears power toggle in one call (convenience method)
-    bool checkPowerToggle();
+    virtual bool checkPowerToggle();
     
     // For testing - simulate power toggle via serial command
-    void simulatePowerToggle();
+    virtual void simulatePowerToggle();
+
+    // Test helper
+    int getPin() { return irPin; }
 };
 
-#endif // IRREMOTE_H 
+#endif // IRREMOTE_H

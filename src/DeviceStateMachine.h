@@ -1,7 +1,11 @@
 #ifndef DEVICESTATEMACHINE_H
 #define DEVICESTATEMACHINE_H
 
+#ifdef PIO_UNIT_TESTING
+#include "mocks/MockArduino.h"
+#else
 #include <Arduino.h>
+#endif
 #include "PIRSensor.h"
 #include "PWMFan.h"
 #include "Buzzer.h"
@@ -63,4 +67,4 @@ public:
     const char* getStateName() const;
 };
 
-#endif // DEVICESTATEMACHINE_H 
+#endif // DEVICESTATEMACHINE_H

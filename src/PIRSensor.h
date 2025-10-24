@@ -1,7 +1,11 @@
 #ifndef PIR_SENSOR_H
 #define PIR_SENSOR_H
 
+#ifdef PIO_UNIT_TESTING
+#include "mocks/MockArduino.h"
+#else
 #include <Arduino.h>
+#endif
 
 class PIRSensor {
 public:
@@ -9,16 +13,19 @@ public:
     PIRSensor(int pin);
 
     // Initializes the sensor pin as an input and starts warm-up timer.
-    void begin();
+    virtual void begin();
 
     // Updates the sensor state (should be called in main loop).
-    void update();
+    virtual void update();
 
     // Checks if motion is currently detected.
-    bool isMotionDetected();
+    virtual bool isMotionDetected();
     
     // Returns true if sensor is still in warm-up period.
-    bool isInitializing();
+    virtual bool isInitializing();
+
+    // Test helper
+    int getPin() { return _pirPin; }
 
 private:
     int _pirPin; // Private member to store the digital pin connected to the PIR sensor.

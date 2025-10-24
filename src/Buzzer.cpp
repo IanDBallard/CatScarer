@@ -15,13 +15,13 @@ void Buzzer::begin() {
 // turnOn() method implementation
 void Buzzer::turnOn() {
     stopSiren(); // Stop siren if active
-    digitalWrite(_buzzerPin, HIGH); // Write HIGH to turn the buzzer on.
+    tone(_buzzerPin, 1000); // Use tone with default frequency
 }
 
 // turnOff() method implementation
 void Buzzer::turnOff() {
     stopSiren(); // Stop siren if active
-    digitalWrite(_buzzerPin, LOW); // Write LOW to turn the buzzer off.
+    noTone(_buzzerPin); // Use noTone to turn off
 }
 
 // startSiren() method implementation

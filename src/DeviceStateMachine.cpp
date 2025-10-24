@@ -156,4 +156,4 @@ const char* DeviceStateMachine::getStateName() const {
         case INACTIVE: return "INACTIVE";
         default: return "UNKNOWN";
     }
-} 
+}
