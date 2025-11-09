@@ -18,19 +18,19 @@ public:
     IRRemote(int pin);
     
     // Initializes the IR receiver
-    void begin();
+    virtual void begin();
     
     // Updates the IR receiver state (should be called in main loop)
-    void update();
+    virtual void update();
     
     // Checks if power toggle button was pressed
-    bool isPowerTogglePressed();
+    virtual bool isPowerTogglePressed();
     
     // Clears the power toggle flag
-    void clearPowerToggle();
+    virtual void clearPowerToggle();
     
     // Checks and clears power toggle in one call (convenience method)
-    bool checkPowerToggle();
+    virtual bool checkPowerToggle();
     
     // For testing - simulate power toggle via serial command
     void simulatePowerToggle();
