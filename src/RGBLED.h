@@ -10,13 +10,13 @@ public:
     RGBLED(int redPin, int greenPin, int bluePin);
 
     // Initializes the LED pins as outputs.
-    void begin();
+    virtual void begin();
 
     // Sets the color of the LED using RGB values (0-255 for each color).
-    void setColor(int r, int g, int b);
+    virtual void setColor(int r, int g, int b);
 
     // Convenience method to turn the LED off.
-    void turnOff();
+    virtual void turnOff();
 
 private:
     int _redPin;

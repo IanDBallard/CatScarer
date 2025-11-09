@@ -9,22 +9,22 @@ public:
     Buzzer(int pin);
 
     // Initializes the buzzer pin as an output.
-    void begin();
+    virtual void begin();
 
     // Turns the buzzer on with continuous tone.
-    void turnOn();
+    virtual void turnOn();
 
     // Turns the buzzer off.
-    void turnOff();
+    virtual void turnOff();
 
     // Starts siren mode (non-blocking).
-    void startSiren();
+    virtual void startSiren();
 
     // Stops siren mode.
-    void stopSiren();
+    virtual void stopSiren();
 
     // Updates siren state - call this in main loop for non-blocking operation.
-    void update();
+    virtual void update();
 
     // Returns true if siren is currently active.
     bool isSirenActive() const;

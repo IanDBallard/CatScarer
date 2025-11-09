@@ -123,8 +123,8 @@ void DeviceStateMachine::handleActiveState() {
 void DeviceStateMachine::handleInactiveState() {
     // Check for IR power toggle to exit inactive state
     if (ir.checkPowerToggle()) {
-        currentState = STANDBY;
-        Serial.println("IR Power toggle: Exiting inactive mode, entering standby.");
+        currentState = WARMUP;
+        Serial.println("IR Power toggle: Exiting inactive mode, entering warmup.");
         return;
     }
     
